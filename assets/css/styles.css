@@ -85,7 +85,6 @@
   #rainLayer{position:fixed;inset:0;z-index:65;overflow:hidden;pointer-events:none;contain:layout paint}
   #rainLayer .rain-drop{position:absolute;top:-10vh;display:block;font-size:var(--s);line-height:1;opacity:0;filter:drop-shadow(0 2px 4px rgba(190,18,60,.25));will-change:transform,opacity;animation:screenRain var(--duration) linear forwards}
   @keyframes screenRain{0%{transform:translate3d(0,0,0) rotate(0) scale(.75);opacity:0}10%{opacity:1}100%{transform:translate3d(var(--drift),112vh,0) rotate(var(--spin)) scale(1);opacity:0}}
-  #rainLayer .still-heart{position:absolute;z-index:1;pointer-events:none;font-size:var(--s);line-height:1}
 
   /* ===== Conteúdo ===== */
   #content{display:none}

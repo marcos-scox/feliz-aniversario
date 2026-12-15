@@ -164,7 +164,7 @@
   /* ---- Chuva de corações ---- */
   var rainBtn = document.getElementById('rainBtn'), rainStatus = document.getElementById('rainStatus');
   var rainLayer = document.getElementById('rainLayer');
-  var rainChars = ['💖','💗','💕','❤','💘','💞','💓','❤️'];
+  var rainChars = ['💖','💗','💕','❤️','💘','💞','💓'];
   rainBtn.addEventListener('click', function(){
     if(rainBtn.disabled) return;
     rainBtn.disabled = true;
@@ -173,30 +173,6 @@
     window.setTimeout(function(){ rainBtn.disabled = false; }, 2000);
     if(rainStatus) rainStatus.textContent = 'Uma chuva de corações está caindo!';
 
-    var rect = rainBtn.getBoundingClientRect();
-    var cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
-    if(reduce){
-      for(var r=0;r<12;r++){
-        var still = document.createElement('span');
-        still.className = 'still-heart'; still.textContent = pick(rainChars); still.setAttribute('aria-hidden','true');
-        still.style.left = (cx + rand(-100,100)) + 'px';
-        still.style.top = (cy + rand(-44,44)) + 'px';
-        still.style.setProperty('--s', rand(22,38) + 'px');
-        rainLayer.appendChild(still);
-        window.setTimeout((function(el){ return function(){ el.remove(); }; })(still), 1400);
-      }
-      return;
-    }
-
-    for(var b=0;b<16;b++){
-      var burstHeart = document.createElement('span');
-      burstHeart.className = 'burst'; burstHeart.textContent = pick(rainChars); burstHeart.setAttribute('aria-hidden','true');
-      var angle = rand(-Math.PI,0), distance = rand(55,135);
-      burstHeart.style.left = cx + 'px'; burstHeart.style.top = cy + 'px';
-      burstHeart.style.cssText += '--s:'+rand(18,32)+'px;--dx:'+(Math.cos(angle)*distance)+'px;--dy:'+(Math.sin(angle)*distance)+'px;--r:'+rand(-100,100)+'deg';
-      document.body.appendChild(burstHeart);
-      window.setTimeout((function(el){ return function(){ el.remove(); }; })(burstHeart), 2000);
-    }
     for(var i=0;i<72;i++){
       window.setTimeout(function(){
         var drop = document.createElement('span');
