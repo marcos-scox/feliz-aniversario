@@ -162,15 +162,52 @@
   });
 
   /* ---- Chuva de corações ---- */
-  document.getElementById('rainBtn').addEventListener('click', function(){
-    if(reduce) return;
-    for(var i=0;i<70;i++){
-      (function(i){ setTimeout(function(){
-        var s = document.createElement('span'); s.className='drop'; s.textContent = pick(['💖','💗','🌹','💕','❤','🌸','💘']);
-        var t = rand(3.5,6.5);
-        s.style.left = rand(0,100)+'vw'; s.style.cssText += '--s:'+rand(20,42)+'px;--t:'+t+'s;--sw:'+rand(-80,80)+'px';
-        document.body.appendChild(s); setTimeout(function(){ s.remove(); }, t*1000+200);
-      }, i*70); })(i);
+  var rainBtn = document.getElementById('rainBtn'), rainStatus = document.getElementById('rainStatus');
+  var rainChars = ['💖','💗','🌹','💕','❤','🌸','💘'];
+  rainBtn.addEventListener('click', function(){
+    if(rainBtn.disabled) return;
+    rainBtn.disabled = true;
+    rainBtn.classList.add('raining');
+    window.setTimeout(function(){ rainBtn.classList.remove('raining'); }, 700);
+    window.setTimeout(function(){ rainBtn.disabled = false; }, 1100);
+    if(rainStatus) rainStatus.textContent = 'Uma chuva de corações está caindo!';
+
+    var rect = rainBtn.getBoundingClientRect();
+    var cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+    if(reduce){
+      for(var r=0;r<12;r++){
+        var still = document.createElement('span');
+        still.className = 'still-heart'; still.textContent = pick(rainChars); still.setAttribute('aria-hidden','true');
+        still.style.left = (cx + rand(-100,100)) + 'px';
+        still.style.top = (cy + rand(-44,44)) + 'px';
+        still.style.setProperty('--s', rand(22,38) + 'px');
+        document.body.appendChild(still);
+        window.setTimeout((function(el){ return function(){ el.remove(); }; })(still), 1400);
+      }
+      return;
+    }
+
+    for(var b=0;b<16;b++){
+      var burstHeart = document.createElement('span');
+      burstHeart.className = 'burst'; burstHeart.textContent = pick(rainChars); burstHeart.setAttribute('aria-hidden','true');
+      var angle = rand(-Math.PI,0), distance = rand(55,135);
+      burstHeart.style.left = cx + 'px'; burstHeart.style.top = cy + 'px';
+      burstHeart.style.cssText += '--s:'+rand(18,32)+'px;--dx:'+(Math.cos(angle)*distance)+'px;--dy:'+(Math.sin(angle)*distance)+'px;--r:'+rand(-100,100)+'deg';
+      document.body.appendChild(burstHeart);
+      window.setTimeout((function(el){ return function(){ el.remove(); }; })(burstHeart), 2000);
+    }
+    for(var i=0;i<58;i++){
+      window.setTimeout(function(){
+        var drop = document.createElement('span');
+        drop.className = 'drop'; drop.textContent = pick(rainChars); drop.setAttribute('aria-hidden','true');
+        var duration = rand(3.2,5.6);
+        drop.style.left = rand(3,97) + 'vw';
+        drop.style.setProperty('--s', rand(20,42) + 'px');
+        drop.style.setProperty('--t', duration + 's');
+        drop.style.setProperty('--sw', rand(-90,90) + 'px');
+        document.body.appendChild(drop);
+        window.setTimeout(function(){ drop.remove(); }, duration * 1000 + 250);
+      }, i * 55);
     }
   });
 
