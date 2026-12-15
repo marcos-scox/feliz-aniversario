@@ -163,13 +163,14 @@
 
   /* ---- Chuva de corações ---- */
   var rainBtn = document.getElementById('rainBtn'), rainStatus = document.getElementById('rainStatus');
-  var rainChars = ['💖','💗','🌹','💕','❤','🌸','💘'];
+  var rainLayer = document.getElementById('rainLayer');
+  var rainChars = ['💖','💗','💕','❤','💘','💞','💓','❤️'];
   rainBtn.addEventListener('click', function(){
     if(rainBtn.disabled) return;
     rainBtn.disabled = true;
     rainBtn.classList.add('raining');
     window.setTimeout(function(){ rainBtn.classList.remove('raining'); }, 700);
-    window.setTimeout(function(){ rainBtn.disabled = false; }, 1100);
+    window.setTimeout(function(){ rainBtn.disabled = false; }, 2000);
     if(rainStatus) rainStatus.textContent = 'Uma chuva de corações está caindo!';
 
     var rect = rainBtn.getBoundingClientRect();
@@ -181,7 +182,7 @@
         still.style.left = (cx + rand(-100,100)) + 'px';
         still.style.top = (cy + rand(-44,44)) + 'px';
         still.style.setProperty('--s', rand(22,38) + 'px');
-        document.body.appendChild(still);
+        rainLayer.appendChild(still);
         window.setTimeout((function(el){ return function(){ el.remove(); }; })(still), 1400);
       }
       return;
@@ -196,18 +197,19 @@
       document.body.appendChild(burstHeart);
       window.setTimeout((function(el){ return function(){ el.remove(); }; })(burstHeart), 2000);
     }
-    for(var i=0;i<58;i++){
+    for(var i=0;i<72;i++){
       window.setTimeout(function(){
         var drop = document.createElement('span');
-        drop.className = 'drop'; drop.textContent = pick(rainChars); drop.setAttribute('aria-hidden','true');
-        var duration = rand(3.2,5.6);
-        drop.style.left = rand(3,97) + 'vw';
+        drop.className = 'rain-drop'; drop.textContent = pick(rainChars); drop.setAttribute('aria-hidden','true');
+        var duration = rand(2.2,3.5);
+        drop.style.left = rand(2,98) + '%';
         drop.style.setProperty('--s', rand(20,42) + 'px');
-        drop.style.setProperty('--t', duration + 's');
-        drop.style.setProperty('--sw', rand(-90,90) + 'px');
-        document.body.appendChild(drop);
+        drop.style.setProperty('--duration', duration + 's');
+        drop.style.setProperty('--drift', rand(-110,110) + 'px');
+        drop.style.setProperty('--spin', rand(-240,240) + 'deg');
+        rainLayer.appendChild(drop);
         window.setTimeout(function(){ drop.remove(); }, duration * 1000 + 250);
-      }, i * 55);
+      }, i * 24);
     }
   });
 

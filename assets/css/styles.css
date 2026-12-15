@@ -77,14 +77,15 @@
   .bow i:nth-child(2){left:6px;transform:scaleX(-1) rotate(-22deg)}
   .bow b{position:absolute;left:-10px;top:6px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff1c4,#f5c76b)}
 
-  .burst,.pop,.drop{position:fixed;pointer-events:none;z-index:60}
+  .burst,.pop{position:fixed;pointer-events:none;z-index:60}
   .burst{font-size:var(--s);animation:burst 1.8s cubic-bezier(.15,.7,.3,1) forwards}
   @keyframes burst{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}12%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r)) scale(1);opacity:0}}
   .pop{font-size:var(--s);animation:popup 1.2s ease-out forwards}
   @keyframes popup{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% - var(--dy))) scale(1.1);opacity:0}}
-  .drop{top:-8vh;font-size:var(--s);animation:drop var(--t) linear forwards}
-  @keyframes drop{to{transform:translate3d(var(--sw),115vh,0) rotate(360deg)}}
-  .still-heart{position:fixed;z-index:61;pointer-events:none;font-size:var(--s);line-height:1}
+  #rainLayer{position:fixed;inset:0;z-index:65;overflow:hidden;pointer-events:none;contain:layout paint}
+  #rainLayer .rain-drop{position:absolute;top:-10vh;display:block;font-size:var(--s);line-height:1;opacity:0;filter:drop-shadow(0 2px 4px rgba(190,18,60,.25));will-change:transform,opacity;animation:screenRain var(--duration) linear forwards}
+  @keyframes screenRain{0%{transform:translate3d(0,0,0) rotate(0) scale(.75);opacity:0}10%{opacity:1}100%{transform:translate3d(var(--drift),112vh,0) rotate(var(--spin)) scale(1);opacity:0}}
+  #rainLayer .still-heart{position:absolute;z-index:1;pointer-events:none;font-size:var(--s);line-height:1}
 
   /* ===== Conteúdo ===== */
   #content{display:none}
