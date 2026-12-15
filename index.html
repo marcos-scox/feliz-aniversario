@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffc2d6">
+<title>Feliz aniversário, meu amor 🎁</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="locked">
+
+<div id="progress"></div>
+<div id="bg" aria-hidden="true"></div>
+
+<div id="app">
+  <!-- ===== Tela do presente ===== -->
+  <section id="gift-screen">
+    <span class="bubble b1" aria-hidden="true">💖</span>
+    <span class="bubble b2" aria-hidden="true">🌹</span>
+    <span class="bubble b3" aria-hidden="true">💕</span>
+    <span class="bubble b4" aria-hidden="true">🌸</span>
+    <span class="bubble b5" aria-hidden="true">💗</span>
+    <span class="bubble b6" aria-hidden="true">✨</span>
+
+    <div class="gift-inner">
+      <p class="kicker">Tenho uma surpresa pra você</p>
+      <p class="sub">feita com muito amor 💖</p>
+      <div class="gift" id="gift" role="button" aria-label="Presente">
+        <div class="glow"></div><div class="box"></div>
+        <div class="lid"><div class="bow"><i></i><i></i><b></b></div></div>
+      </div>
+      <button class="btn" id="openBtn" type="button">Abrir presente 🎁</button>
+    </div>
+  </section>
+
+  <!-- ===== Site ===== -->
+  <main id="content">
+
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero-text">
+        <p class="eyebrow">Para você, meu amor 🌹</p>
+        <h1 id="t1">Feliz aniversário</h1>
+        <h1 id="t2" class="second">meu amor</h1>
+      </div>
+      <div class="heart-frame" id="heartFrame">
+        <div class="heart outer"><div class="heart inner" id="slides" data-photos="0,1"></div></div>
+        <span class="orb o1">💗</span><span class="orb o2">🌹</span><span class="orb o3">💕</span><span class="orb o4">🌸</span><span class="orb o5">💖</span>
+      </div>
+      <a class="scroll-hint" href="#carta">Role para baixo ↓</a>
+    </section>
+
+    <!-- Carta -->
+    <section class="pad" id="carta">
+      <div class="letter-grid">
+        <div class="side left rv">
+          <figure class="pol" style="--rot:-4deg"><img data-p="2" class="zoom" alt="Nós dois na praia"></figure>
+        </div>
+        <div class="side right rv">
+          <figure class="pol" style="--rot:4deg"><img data-p="3" class="zoom" alt="Nós dois no Centro Histórico"></figure>
+        </div>
+
+        <article class="letter" id="letter">
+          <div class="seal">♥</div>
+          <span class="corner tl">🌹</span><span class="corner br">🌹</span>
+          <h3 class="line" style="--d:.2s">Mariana, meu <span style="white-space:nowrap">amor 💕</span></h3>
+          <p class="line" style="--d:1.2s">Feliz aniversário! Eu te agradeço por todos os momentos que nós dividimos juntos até aqui.</p>
+          <p class="line" style="--d:2.6s">Eu te agradeço pela felicidade que você me proporciona e pelo carinho que você tem comigo.</p>
+          <p class="line" style="--d:4s">Você é uma pessoa muito especial na minha vida, e eu fico muito feliz que você está completando mais um ano hoje. Espero poder estar em todos os seus aniversários pra te surpreender sempre.</p>
+          <p class="line" style="--d:5.8s">Eu te agradeço por ser incrível do jeitinho que você é e, claro, também pelas nossas brincadeiras.</p>
+          <p class="line qualities" style="--d:7.2s">Você é a pessoa mais divertida que eu já vi no mundo e que já tive na minha vida. Você é extremamente incrível.</p>
+          <p class="line" style="--d:8.6s">Eu te amo demais, amor. Feliz aniversário!</p>
+          <p class="line signoff" style="--d:9.8s">Com todo meu amor ♥</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Cards -->
+    <section class="pad" style="padding-top:20px">
+      <h2 class="title rv">Você é tudo isso 🌹</h2>
+      <p class="hint rv">e muito mais</p>
+      <div class="cards">
+        <article class="card rv"><div class="arch"><img data-p="4" class="zoom" alt="Melhor namorada"></div><h3>Melhor namorada <span>💖</span></h3></article>
+        <article class="card rv"><div class="arch"><img data-p="5" class="zoom" alt="Melhor amiga"></div><h3>Melhor amiga <span>🤍</span></h3></article>
+        <article class="card rv"><div class="arch"><img data-p="6" class="zoom" alt="Determinada"></div><h3>Determinada <span>💪</span></h3></article>
+        <article class="card rv"><div class="arch"><img data-p="7" class="zoom" alt="Extremamente linda"></div><h3>Extremamente linda <span>🌹</span></h3></article>
+        <article class="card rv"><div class="arch"><img data-p="8" class="zoom" alt="Muito incrível"></div><h3>Muito incrível <span>✨</span></h3></article>
+      </div>
+    </section>
+
+    <!-- Galeria -->
+    <section class="pad" style="padding-top:30px" id="gallery">
+      <h2 class="title rv">Nossos momentos</h2>
+      <p class="hint rv">Toque nas fotos para ver maiores 📸</p>
+      <div class="grid" id="grid">
+        <figure class="pol" style="--rot:-2deg"><img data-p="9" class="zoom" alt="Nós dois"><figcaption>♥</figcaption></figure>
+        <figure class="pol" style="--rot:1.5deg"><img data-p="10" class="zoom" alt="Nós dois"><figcaption>🌹</figcaption></figure>
+        <figure class="pol" style="--rot:-1deg"><img data-p="11" class="zoom" alt="Um brinde"><figcaption>♥</figcaption></figure>
+        <figure class="pol" style="--rot:2deg"><img data-p="12" class="zoom" alt="Nós dois"><figcaption>🌹</figcaption></figure>
+        <figure class="pol" style="--rot:-1.5deg"><img data-p="13" class="zoom" alt="Nós dois com filtro"><figcaption>♥</figcaption></figure>
+        <figure class="pol" style="--rot:1deg"><img data-p="14" class="zoom" alt="Nós dois"><figcaption>🌹</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Final -->
+    <section class="finale">
+      <div class="rv"><span class="bigheart">❤</span></div>
+      <p class="big rv">Te amo, meu amor</p>
+      <div class="rv"><button class="btn" id="rainBtn" type="button">Chuva de corações 💗</button></div>
+      <p class="foot rv">Feito com todo amor, só pra você 🌹</p>
+    </section>
+  </main>
+</div>
+
+<!-- Música -->
+<audio id="music" loop preload="auto" src="assets/audio/birthday-music.mp3"></audio>
+<button id="musicBtn" type="button" aria-label="Pausar música">🎵</button>
+
+<!-- Lightbox -->
+<div id="lb" aria-modal="true" role="dialog">
+  <button class="x" id="lbX" aria-label="Fechar">✕</button>
+  <button class="p" id="lbP" aria-label="Anterior">‹</button>
+  <img id="lbImg" alt="">
+  <button class="n" id="lbN" aria-label="Próxima">›</button>
+  <div class="count" id="lbC"></div>
+</div>
+
+<script src="assets/js/photos.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
